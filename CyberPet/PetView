@@ -1,0 +1,36 @@
+import java.util.Scanner;
+public class PetView {
+    private Scanner entrada;
+    private Controlador controlador;
+    public PetView(Controlador controlador){
+        this.entrada=new Scanner(System.in);
+        this.controlador=controlador;
+    }
+    public void iniciar(){
+        mostrarOpciones();
+        finalizarMejoras();
+    }
+    public void mostrarOpciones(){
+        System.out.println("Elija una de las siguientes mejoras"
+            + "\n1.Alas holograficas"
+            + "\n2.Armadura inteligente"
+            + "\n3.Cañon laser"
+            + "\n4.Escudo de energia");   
+        int eleccion=entrada.nextInt();
+        this.controlador.modificarMascota(eleccion);
+    }
+    public void finalizarMejoras (){
+        System.out.println("Desea añadir otra mejora ?"+
+            "\n1.Si"+
+            "\n2.No"
+        );
+        int respuesta=entrada.nextInt();
+        this.controlador.continuarPrograma(respuesta);
+    }
+    public void mostrarCaracteristicas(MascotaRobot mascota){
+        System.out.println("Descripcion: " + mascota.descripcion());
+        System.out.println("Energia: " + mascota.energia());
+        System.out.println("Poder: " + mascota.poder());
+    }
+}
+
