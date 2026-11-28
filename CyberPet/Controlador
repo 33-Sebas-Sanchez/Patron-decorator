@@ -1,0 +1,31 @@
+public class Controlador {
+    private PetView view;
+    private MascotaRobot mascota = new RobotPet();
+    public Controlador(){
+        this.view=new PetView(this);
+        this.view.iniciar();
+    }
+    public void modificarMascota(int eleccion){
+        switch(eleccion){
+            case 1:
+                mascota = new AlasHolograficas(mascota);
+                break;
+            case 2:
+                mascota = new ArmaduraInteligente(mascota);
+                break;
+            case 3:
+                mascota = new CanonLaser(mascota);
+                break;
+            case 4:
+                mascota = new EscudoDeEnergia(mascota);
+                break;
+        }
+    }
+    public void continuarPrograma(int respuesta){
+        if(respuesta==1){
+             this.view.iniciar();
+        }else{
+            this.view.mostrarCaracteristicas(this.mascota);
+        }
+    }
+}
